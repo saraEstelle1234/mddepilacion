@@ -251,7 +251,13 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 }
 .btn-danger:hover { filter: brightness(0.92); }
 .btn-sm { padding: 8px 16px; font-size: 0.83rem; }
-.btn-block { width: 100%; }
+.btn-block {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
 
 /* Navbar */
 .navbar {
@@ -664,11 +670,14 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   border-radius: 20px;
   padding: 30px;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 24px;
   align-items: center;
+  max-width: 100%;
+  overflow: hidden;
 }
-.pedicuria-box h3 { color: var(--text-on-dark); }
+.pedicuria-box > * { min-width: 0; }
+.pedicuria-box h3 { color: var(--text-on-dark); word-break: break-word; }
 .pedicuria-box ul {
   margin: 12px 0 0 18px;
   font-size: 0.9rem;
@@ -681,6 +690,8 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  width: 100%;
 }
 
 /* Booking Section (Turnero) */
