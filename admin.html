@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración — MD Depilación Integral</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-md.jpeg" />
+  <link rel="apple-touch-icon" href="assets/logo-md.jpeg" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Pantalla de Login Privado -->
+  <div id="adminLoginScreen" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <img src="assets/logo-md.jpeg" alt="MD Depilación Integral" style="height: 60px; margin: 0 auto 12px; mix-blend-mode: multiply;" />
+        <span class="eyebrow">Acceso Exclusivo Equipo</span>
+        <h2 style="font-size: 1.9rem;">Panel de Turnos</h2>
+      </div>
+
+      <div id="loginError"></div>
+
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="loginUser">Usuario</label>
+          <input type="text" id="loginUser" autocomplete="username" placeholder="Ingresá tu usuario" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Contraseña</label>
+          <input type="password" id="loginPass" autocomplete="current-password" placeholder="Ingresá tu contraseña" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">Ingresar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Privado -->
+  <div id="adminAppScreen" style="display: none;">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="assets/logo-md.jpeg" alt="MD" style="height: 38px; width: 38px; object-fit: contain; background: #fbf7f2; border-radius: 8px; padding: 3px;" />
+          <div>
+            <strong style="font-family: var(--font-display); font-size: 1.35rem; color: #f7efe8;">Agenda MD Depilación</strong>
+            <span style="display: block; font-size: 0.74rem; color: #d6c4b7;">Panel de Administración · Turnos pagados con seña $5.000</span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-brand btn-sm" id="btnOpenNewBooking">+ Nuevo Turno</button>
+          <button type="button" class="btn btn-outline-light btn-sm" id="btnOpenBlocks">Bloquear Horarios</button>
+          <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm">Ver Web Pública</a>
+          <button type="button" class="btn btn-outline-light btn-sm" id="btnLogout">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="admin-stats" id="adminStats"></div>
+
+        <div class="admin-controls">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevMonth">‹ Anterior</button>
+            <h2 id="adminMonthTitle" style="font-size: 1.85rem; text-transform: capitalize; min-width: 210px; text-align: center;"></h2>
+            <button type="button" class="btn btn-outline btn-sm" id="btnNextMonth">Siguiente ›</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <select id="filterCabinet" style="padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-card); font-size: 0.85rem;">
+              <option value="ALL">Todos los gabinetes</option>
+              <option value="laser">Gabinete Láser</option>
+              <option value="cera">Gabinete Cera / Cejas</option>
+              <option value="estetica">Gabinete Estética / Masajes</option>
+            </select>
+
+            <button type="button" class="tab-btn active" id="viewModeCal">Calendario + Día</button>
+            <button type="button" class="tab-btn" id="viewModeList">Lista del Mes</button>
+          </div>
+        </div>
+
+        <div class="admin-layout" id="adminCalView">
+          <div class="panel-box">
+            <div class="cal-weekdays" style="margin-bottom: 6px;">
+              <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div class="cal-grid" id="adminCalGrid"></div>
+          </div>
+
+          <div class="panel-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px;">
+              <h3 id="selectedDayHeading" style="font-size: 1.45rem; text-transform: capitalize;">Seleccioná un día</h3>
+            </div>
+            <div id="selectedDayList"></div>
+          </div>
+        </div>
+
+        <div class="panel-box" id="adminMonthListView" style="display: none;"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Detalle / Editar / Cancelar Turno -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editModalTitle">Detalle del Turno</h3>
+        <button type="button" class="modal-close" data-close-modal="editModal">×</button>
+      </div>
+      <div id="editModalError"></div>
+      <form id="editBookingForm">
+        <input type="hidden" id="editId" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="editClientName">Cliente</label>
+            <input type="text" id="editClientName" required />
+          </div>
+          <div class="field">
+            <label for="editClientPhone">WhatsApp / Teléfono</label>
+            <input type="text" id="editClientPhone" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editServiceId">Servicio</label>
+          <select id="editServiceId" required></select>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="editDate">Fecha</label>
+            <input type="date" id="editDate" required />
+          </div>
+          <div class="field">
+            <label for="editTime">Horario (bloques 30 min)</label>
+            <select id="editTime" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="editStatus">Estado</label>
+            <select id="editStatus">
+              <option value="seña_pagada">Pagado — Seña $5.000</option>
+              <option value="manual">Cargado manual (sin seña web)</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editProfessional">Profesional asignada</label>
+            <select id="editProfessional"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editNotes">Observaciones / N° Sesión</label>
+          <textarea id="editNotes" rows="2" placeholder="Ej: 4ta sesión, reprogramado con seña vigente..."></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: space-between;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a id="editWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-brand btn-sm">Escribir por WhatsApp</a>
+            <button type="button" class="btn btn-danger btn-sm" id="btnCancelBooking">Cancelar Turno</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nuevo Turno Manual -->
+  <div class="modal-backdrop" id="newModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Cargar Turno Manual</h3>
+        <button type="button" class="modal-close" data-close-modal="newModal">×</button>
+      </div>
+      <div id="newModalError"></div>
+      <form id="newBookingForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="newClientName">Nombre y Apellido</label>
+            <input type="text" id="newClientName" required />
+          </div>
+          <div class="field">
+            <label for="newClientPhone">WhatsApp</label>
+            <input type="text" id="newClientPhone" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="newServiceId">Servicio</label>
+          <select id="newServiceId" required></select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="newDate">Fecha</label>
+            <input type="date" id="newDate" required />
+          </div>
+          <div class="field">
+            <label for="newTime">Horario</label>
+            <select id="newTime" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="newStatus">Estado</label>
+            <select id="newStatus">
+              <option value="seña_pagada">Pagado — Seña $5.000</option>
+              <option value="manual">Cargado manual (sin seña web)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newProfessional">Profesional</label>
+            <select id="newProfessional"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="newNotes">Observaciones</label>
+          <input type="text" id="newNotes" placeholder="Ej: 1ra vez, abonó en local" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Agendar Turno</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Bloquear Horarios / Feriados -->
+  <div class="modal-backdrop" id="blocksModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Bloquear Días u Horarios (Agenda Cerrada)</h3>
+        <button type="button" class="modal-close" data-close-modal="blocksModal">×</button>
+      </div>
+      <form id="blockForm" style="margin-bottom: 20px;">
+        <div class="form-row">
+          <div class="field">
+            <label for="blkDate">Fecha</label>
+            <input type="date" id="blkDate" required />
+          </div>
+          <div class="field">
+            <label for="blkTime">Horario</label>
+            <select id="blkTime">
+              <option value="ALL">Todo el día (Feriado / Cerrado)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="blkCabinet">Gabinete</label>
+            <select id="blkCabinet">
+              <option value="ALL">Todos los gabinetes</option>
+              <option value="laser">Solo Gabinete Láser</option>
+              <option value="cera">Solo Gabinete Cera / Cejas</option>
+              <option value="estetica">Solo Gabinete Estética</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="blkReason">Motivo</label>
+            <input type="text" id="blkReason" placeholder="Ej: Feriado / Curso / No dar láser" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Agregar Bloqueo</button>
+      </form>
+
+      <h4 style="font-size: 0.9rem; margin-bottom: 10px;">Bloqueos activos</h4>
+      <div id="activeBlocksList"></div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
