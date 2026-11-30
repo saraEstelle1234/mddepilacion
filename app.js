@@ -559,6 +559,58 @@
     });
   }
 
+  function buildCalendarLinks(b, srv) {
+    const [y, m, d] = b.date.split('-').map(Number);
+    const [hh, mm] = b.time.split(':').map(Number);
+    const start = new Date(y, m - 1, d, hh, mm, 0);
+    const end = new Date(start.getTime() + 30 * 60000);
+
+    const pad = n => String(n).padStart(2, '0');
+    const fmt = dt =>
+      `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+
+    const title = `Turno MD Depilación — ${srv.name}`;
+    const location = 'Balcarce 451, Nueva Córdoba, Córdoba';
+    const details =
+      `Código de reserva: ${b.id}\n` +
+      `Servicio: ${srv.name}\n` +
+      (srv.zones ? `Zonas: ${srv.zones.join(' · ')}\n` : '') +
+      `Seña abonada: $5.000 (se descuenta del total)\n` +
+      (srv.preCare ? `Pre-turno: ${srv.preCare}\n` : '') +
+      `WhatsApp MD Depilación: +54 9 351 231-5455`;
+
+    const gcalUrl =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(title)}` +
+      `&dates=${fmt(start)}/${fmt(end)}` +
+      `&ctz=America/Argentina/Cordoba` +
+      `&location=${encodeURIComponent(location)}` +
+      `&details=${encodeURIComponent(details)}`;
+
+    const escIcs = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//MD Depilacion Integral//Turnos//ES',
+      'BEGIN:VEVENT',
+      `UID:${b.id}@mddepilacion`,
+      `DTSTART;TZID=America/Argentina/Cordoba:${fmt(start)}`,
+      `DTEND;TZID=America/Argentina/Cordoba:${fmt(end)}`,
+      `SUMMARY:${escIcs(title)}`,
+      `LOCATION:${escIcs(location)}`,
+      `DESCRIPTION:${escIcs(details)}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT2H',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Recordatorio de tu turno en MD Depilación Integral',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    return { gcalUrl, icsContent };
+  }
+
   function renderConfirmation(container) {
     const b = state.lastBooking;
     const srv = S.getServiceById(b.serviceId);
@@ -574,6 +626,8 @@
       `¡Muchas gracias!`;
 
     const waUrl = S.buildWhatsAppUrl(waText);
+    const { gcalUrl, icsContent } = buildCalendarLinks(b, srv);
+    const calIcon = `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`;
 
     container.innerHTML = `
       <div>
@@ -582,11 +636,23 @@
         </div>
         <h3>Tu turno ya está confirmado en agenda</h3>
         <p style="color:var(--text-muted);font-size:0.93rem;margin:8px 0 18px;">
-          Te esperamos el <strong>${S.formatDateLong(b.date)} a las ${b.time} hs</strong> para <strong>${srv.name}</strong>.
+          Te esperamos el <strong>${S.formatDateLong(b.date)} a las ${b.time} hs</strong> para <strong>${srv.name}</strong> en Balcarce 451.
           Recordá que si necesitás cambiarlo, tu seña sigue vigente durante todo el mes.
         </p>
 
-        <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+        <div class="confirm-cal-box">
+          <span class="confirm-cal-label">Guardate el recordatorio en tu celular</span>
+          <div class="confirm-cal-actions">
+            <a href="${gcalUrl}" target="_blank" rel="noopener" class="btn btn-brand btn-sm btn-block">
+              ${calIcon} Google Calendar
+            </a>
+            <button type="button" class="btn btn-outline btn-sm btn-block" id="btnDownloadIcs">
+              ${calIcon} Apple / iPhone (.ics)
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-block">
             Guardar y enviar resumen por WhatsApp
           </a>
@@ -596,6 +662,18 @@
         </div>
       </div>
     `;
+
+    document.getElementById('btnDownloadIcs').addEventListener('click', () => {
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `turno-md-depilacion-${b.date}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 
     document.getElementById('btnNewBooking').addEventListener('click', () => {
       state.lastBooking = null;

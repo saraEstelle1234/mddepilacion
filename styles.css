@@ -1138,6 +1138,26 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   font-size: 0.84rem;
   margin: 12px 0 14px;
 }
+.confirm-cal-box {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.confirm-cal-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+.confirm-cal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
 
 .alert {
   padding: 13px 16px;
@@ -1511,7 +1531,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .marquee-track { font-size: 1.05rem; }
 
   /* Cards en 1 columna limpia */
-  .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid { grid-template-columns: 1fr; }
+  .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid, .confirm-cal-actions { grid-template-columns: 1fr; }
   .bk-service-grid { max-height: none; overflow: visible; }
   .star-card-body { padding: 20px; }
   .service-card { padding: 18px; gap: 12px; }
