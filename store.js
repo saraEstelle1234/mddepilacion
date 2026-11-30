@@ -313,6 +313,52 @@ window.MDStore = (function () {
   // Agenda limpia sin turnos ni bloqueos de prueba
   const SEED_BOOKINGS = [];
   const SEED_BLOCKS = [];
+  let cloudEnabled = false;
+
+  async function syncFromCloud() {
+    if (window.location.protocol === 'file:') return false;
+    try {
+      const [bRes, blkRes] = await Promise.all([
+        fetch('/api/bookings'),
+        fetch('/api/blocks')
+      ]);
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        if (bData.configured && Array.isArray(bData.bookings)) {
+          cloudEnabled = true;
+          saveBookings(bData.bookings);
+        }
+      }
+      if (blkRes.ok) {
+        const blkData = await blkRes.json();
+        if (blkData.configured && Array.isArray(blkData.blocks)) {
+          saveBlocks(blkData.blocks);
+        }
+      }
+      return cloudEnabled;
+    } catch {
+      return false;
+    }
+  }
+
+  function pushCloudBooking(method, payload) {
+    if (window.location.protocol === 'file:') return Promise.resolve();
+    return fetch('/api/bookings', {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  function pushCloudBlock(method, payload, queryId) {
+    if (window.location.protocol === 'file:') return Promise.resolve();
+    const endpoint = queryId ? `/api/blocks?id=${encodeURIComponent(queryId)}` : '/api/blocks';
+    return fetch(endpoint, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      ...(payload ? { body: JSON.stringify(payload) } : {})
+    }).catch(() => {});
+  }
 
   function loadBookings() {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -413,6 +459,7 @@ window.MDStore = (function () {
     };
     list.push(booking);
     saveBookings(list);
+    pushCloudBooking('POST', booking);
     return booking;
   }
 
@@ -436,6 +483,7 @@ window.MDStore = (function () {
 
     list[idx] = { ...current, ...patch, cabinet: nextCabinet };
     saveBookings(list);
+    pushCloudBooking('PATCH', list[idx]);
     return list[idx];
   }
 
@@ -454,11 +502,13 @@ window.MDStore = (function () {
     };
     list.push(item);
     saveBlocks(list);
+    pushCloudBlock('POST', item);
     return item;
   }
 
   function removeBlock(id) {
     saveBlocks(loadBlocks().filter(b => b.id !== id));
+    pushCloudBlock('DELETE', null, id);
   }
 
   function buildWhatsAppUrl(text) {
@@ -490,7 +540,7 @@ window.MDStore = (function () {
 
   return {
     CONFIG, CABINETS, PROFESSIONALS, TIME_SLOTS, CATEGORIES, SERVICES,
-    loadBookings, loadBlocks, getServiceById, formatMoney, formatServicePrice,
+    syncFromCloud, loadBookings, loadBlocks, getServiceById, formatMoney, formatServicePrice,
     isSunday, isSlotBlocked, isDayFullyClosed, getAvailableSlots,
     addBooking, updateBooking, cancelBooking, addBlock, removeBlock,
     buildWhatsAppUrl, formatDateLong, loginAdmin, isAdminLoggedIn, logoutAdmin

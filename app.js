@@ -631,7 +631,10 @@
     targets.forEach(el => obs.observe(el));
   }
 
-  handleMercadoPagoReturn();
+  S.syncFromCloud().then(() => {
+    handleMercadoPagoReturn();
+    renderBooking();
+  });
   renderBooking();
   detectMercadoPago();
   initScrollReveal();

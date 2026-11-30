@@ -61,6 +61,7 @@
       bindEvents();
     }
     renderAll();
+    S.syncFromCloud().then(() => renderAll());
   }
 
   function populateSelects() {
