@@ -6,10 +6,16 @@
 (function () {
   const S = window.MDStore;
 
+  function getTodayISO() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  const nowInit = new Date();
   const state = {
-    year: 2026,
-    month: 11, // Diciembre 2026
-    selectedDate: '2026-12-01',
+    year: nowInit.getFullYear(),
+    month: nowInit.getMonth(),
+    selectedDate: getTodayISO(),
     filterCabinet: 'ALL',
     viewMode: 'cal' // 'cal' | 'list'
   };
@@ -257,15 +263,21 @@
     let html = '';
     for (let i = 0; i < startOffset; i++) html += '<div></div>';
 
+    const todayStr = getTodayISO();
+
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${state.year}-${String(state.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const dayItems = monthBookings.filter(b => b.date === dateStr && b.status !== 'cancelado');
       const closed = S.isDayFullyClosed(dateStr);
       const selected = state.selectedDate === dateStr;
+      const isToday = dateStr === todayStr;
 
       html += `
-        <button type="button" class="admin-cal-day ${selected ? 'selected' : ''} ${closed ? 'closed' : ''}" data-day="${dateStr}">
-          <span class="admin-day-num">${d}</span>
+        <button type="button" class="admin-cal-day ${selected ? 'selected' : ''} ${closed ? 'closed' : ''} ${isToday ? 'is-today' : ''}" data-day="${dateStr}">
+          <span class="admin-day-head">
+            <span class="admin-day-num">${d}</span>
+            ${isToday ? '<span class="today-badge">HOY</span>' : ''}
+          </span>
           ${closed
             ? '<span class="admin-day-count blocked">Cerrado</span>'
             : dayItems.length > 0
@@ -287,7 +299,8 @@
   function renderSelectedDay(monthBookings) {
     const heading = document.getElementById('selectedDayHeading');
     const listEl = document.getElementById('selectedDayList');
-    heading.textContent = S.formatDateLong(state.selectedDate);
+    const isToday = state.selectedDate === getTodayISO();
+    heading.innerHTML = `${S.formatDateLong(state.selectedDate)} ${isToday ? '<span class="today-badge" style="vertical-align:middle;margin-left:6px;">HOY</span>' : ''}`;
 
     const blocks = S.loadBlocks().filter(b => b.date === state.selectedDate);
     const items = monthBookings.filter(b => b.date === state.selectedDate);

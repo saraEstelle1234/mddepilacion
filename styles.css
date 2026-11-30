@@ -1323,6 +1323,27 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 .admin-cal-day:hover { border-color: var(--brand); }
 .admin-cal-day.selected { border: 2px solid var(--bg-espresso); background: var(--bg-sand); }
 .admin-cal-day.closed { background: #ece3da; opacity: 0.75; }
+.admin-cal-day.is-today { border-color: var(--brand); background: #f8f0e7; }
+.admin-day-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.today-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-espresso);
+  color: #f7efe8;
+  line-height: 1.2;
+}
 .admin-day-num { font-size: 0.85rem; font-weight: 700; }
 .admin-day-count {
   font-size: 0.7rem;
