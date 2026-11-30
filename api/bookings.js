@@ -49,7 +49,7 @@ export default async function handler(req, res) {
 
   const headers = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
+    ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}),
     'Content-Type': 'application/json',
     Prefer: 'return=representation'
   };
