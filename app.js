@@ -191,9 +191,10 @@
           ? `<span class="service-badge">Más elegido</span>`
           : '';
 
-      const zonesHtml = srv.zones && srv.zones.length
+      const hasZones = srv.zones && srv.zones.length;
+      const zonesHtml = hasZones
         ? `<div class="zones-list">${srv.zones.map(z => `<span class="zone-pill">${z}</span>`).join('')}</div>`
-        : '';
+        : `<p>${srv.detail}</p>`;
 
       const actionBtn = srv.whatsappOnly
         ? `<a href="${S.buildWhatsAppUrl(`Hola MD Depilación! Quiero coordinar turno para ${srv.name} (${S.formatMoney(srv.priceCash)}).`)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Coordinar por WhatsApp</a>`
@@ -206,7 +207,6 @@
               <h4>${srv.name}</h4>
               ${badge}
             </div>
-            <p>${srv.detail}</p>
             ${zonesHtml}
           </div>
           <div class="service-card-footer">
