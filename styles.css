@@ -889,6 +889,62 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   margin-bottom: 4px;
 }
 
+/* Selector visual de servicios en Paso 1 (reemplaza el select largo) */
+.bk-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.bk-service-option {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.bk-service-option:hover {
+  border-color: var(--brand);
+  background: var(--bg);
+}
+.bk-service-option.selected {
+  background: var(--bg-espresso);
+  border-color: var(--bg-espresso);
+  color: var(--text-on-dark);
+}
+.bk-opt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.bk-opt-head strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: inherit;
+}
+.bk-opt-price {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.bk-opt-price small { font-weight: 500; opacity: 0.8; font-size: 0.74rem; }
+.bk-service-option.selected .bk-opt-price { color: #ebd2be; }
+.bk-opt-zones {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.bk-service-option.selected .bk-opt-zones { color: var(--text-on-dark-muted); }
+
 /* Form Controls */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
 .field label { font-size: 0.84rem; font-weight: 600; color: var(--text); }
@@ -1401,7 +1457,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .marquee-track { font-size: 1.05rem; }
 
   /* Cards en 1 columna limpia */
-  .stars-grid, .services-grid, .form-row, .pedicuria-box ul { grid-template-columns: 1fr; }
+  .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid { grid-template-columns: 1fr; }
   .star-card-body { padding: 20px; }
   .service-card { padding: 18px; gap: 12px; }
   .service-card-footer { flex-direction: column; align-items: stretch; }

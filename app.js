@@ -298,15 +298,33 @@
           </div>
         </div>
       ` : `
-        <div class="field">
-          <label for="bkService">Tratamiento / Combo</label>
-          <select id="bkService">
-            <option value="">— Seleccioná un servicio —</option>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Tratamiento / Combo</label>
+          <div class="bk-service-grid" id="bkServiceList">
             ${items.map(s => {
-              const zonesLabel = s.zones && s.zones.length ? ` (${s.zones.join(' + ')})` : '';
-              return `<option value="${s.id}" ${s.id === state.selectedServiceId ? 'selected' : ''}>${s.name}${zonesLabel} — ${S.formatServicePrice(s)}</option>`;
+              const shortTitle = s.name
+                .replace(/\s*—\s*Definitiva Femenina/i, '')
+                .replace(/\s*Cera Orgánica/i, '')
+                .replace(/\s*\(Cera\)/i, '')
+                .trim();
+              const subLine = s.zones && s.zones.length ? s.zones.join(' · ') : s.detail;
+              const priceShort = s.priceLabel
+                ? s.priceLabel
+                : s.priceCash === s.priceTransfer
+                  ? S.formatMoney(s.priceCash)
+                  : `${S.formatMoney(s.priceCash)} <small>/ ${S.formatMoney(s.priceTransfer)} tr.</small>`;
+              const selected = s.id === state.selectedServiceId;
+              return `
+                <button type="button" class="bk-service-option ${selected ? 'selected' : ''}" data-pick-srv="${s.id}">
+                  <div class="bk-opt-head">
+                    <strong>${shortTitle}</strong>
+                    <span class="bk-opt-price">${priceShort}</span>
+                  </div>
+                  <span class="bk-opt-zones">${subLine}</span>
+                </button>
+              `;
             }).join('')}
-          </select>
+          </div>
         </div>
         <div id="bkServiceDetail"></div>
       `}
@@ -328,46 +346,23 @@
       renderBooking();
     });
 
-    const srvSel = document.getElementById('bkService');
     const detailBox = document.getElementById('bkServiceDetail');
     const srv = S.getServiceById(state.selectedServiceId);
-    if (srv && detailBox) {
-      const zonesHtml = srv.zones ? `<div class="zones-list" style="margin-bottom:8px;">${srv.zones.map(z => `<span class="zone-pill">${z}</span>`).join('')}</div>` : '';
+    if (srv && detailBox && srv.preCare) {
       detailBox.innerHTML = `
-        <div class="alert alert-info">
-          <strong>${srv.name}</strong><br/>
-          <span>${srv.detail}</span>
-          ${zonesHtml}
-          <small style="color:var(--text-muted);display:block;margin-top:6px;">
-            <strong>Pre-turno:</strong> ${srv.preCare || 'Venir con la zona limpia.'}
-          </small>
-        </div>`;
-    } else if (detailBox && !isPedicuria) {
-      detailBox.innerHTML = `
-        <div class="step-tips-grid">
-          <div class="step-tip-card">
-            <strong>Bloques de 30 min</strong>
-            Atención de Lunes a Sábados de 9:00 a 20:00 hs de corrido.
-          </div>
-          <div class="step-tip-card">
-            <strong>Sin elegir profesional</strong>
-            Turno general según disponibilidad del gabinete correspondiente.
-          </div>
-          <div class="step-tip-card">
-            <strong>Seña vigente el mes</strong>
-            $5.000 fijos por Mercado Pago; si reprogramás, sigue vigente todo el mes.
-          </div>
+        <div class="alert alert-info" style="margin-top:8px;margin-bottom:0;font-size:0.84rem;">
+          <strong>Pre-turno:</strong> ${srv.preCare}
         </div>`;
     }
 
-    if (srvSel) {
-      srvSel.addEventListener('change', () => {
-        state.selectedServiceId = srvSel.value || null;
+    container.querySelectorAll('[data-pick-srv]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedServiceId = btn.getAttribute('data-pick-srv');
         state.selectedDate = null;
         state.selectedTime = null;
         renderBooking();
       });
-    }
+    });
 
     const nextBtn = document.getElementById('btnNext1');
     if (nextBtn) {
