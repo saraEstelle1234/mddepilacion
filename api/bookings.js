@@ -64,9 +64,9 @@ export default async function handler(req, res) {
 
     if (req.method === 'POST') {
       const body = req.body || {};
-      const r = await fetch(`${url}/rest/v1/bookings`, {
+      const r = await fetch(`${url}/rest/v1/bookings?on_conflict=id`, {
         method: 'POST',
-        headers,
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=representation' },
         body: JSON.stringify(toDb(body))
       });
       const data = await r.json();

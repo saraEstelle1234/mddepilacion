@@ -16,7 +16,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { bookingId, serviceName, amount = 5000, clientName = 'Cliente', date = '', time = '' } = req.body || {};
+    const {
+      bookingId,
+      serviceId = '',
+      cabinet = 'laser',
+      serviceName,
+      amount = 5000,
+      clientName = 'Cliente',
+      clientPhone = '',
+      notes = '',
+      date = '',
+      time = ''
+    } = req.body || {};
     const baseUrl = (process.env.PUBLIC_BASE_URL || `https://${req.headers.host}`).replace(/\/$/, '');
     const backBase = `${baseUrl}/index.html`;
 
@@ -33,6 +44,17 @@ export default async function handler(req, res) {
       ],
       payer: { name: String(clientName) },
       external_reference: String(bookingId || ''),
+      notification_url: `${baseUrl}/api/mp-webhook`,
+      metadata: {
+        booking_id: String(bookingId || ''),
+        service_id: String(serviceId),
+        cabinet: String(cabinet),
+        client_name: String(clientName),
+        client_phone: String(clientPhone),
+        notes: String(notes),
+        date: String(date),
+        time: String(time)
+      },
       back_urls: {
         success: `${backBase}?mp_status=approved&booking_id=${encodeURIComponent(bookingId || '')}#turnos`,
         pending: `${backBase}?mp_status=pending&booking_id=${encodeURIComponent(bookingId || '')}#turnos`,

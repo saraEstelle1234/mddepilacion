@@ -535,10 +535,13 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             bookingId: draft.id,
+            serviceId: srv.id,
+            cabinet: srv.cabinet,
             serviceName: srv.name,
             amount: S.CONFIG.depositAmount,
             clientName: draft.clientName,
             clientPhone: draft.clientPhone,
+            notes: draft.notes,
             date: draft.date,
             time: draft.time
           })
