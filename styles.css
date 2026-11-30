@@ -38,10 +38,26 @@ html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   font-family: var(--font-sans);
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(125, 88, 70, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll Reveal suave */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 img { max-width: 100%; display: block; }
@@ -259,14 +275,15 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   line-height: 1.3;
 }
 
-/* Navbar */
+/* Navbar Minimalista Translúcida */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(244, 236, 228, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(244, 236, 228, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(125, 88, 70, 0.16);
 }
 .nav-inner {
   display: flex;
@@ -322,8 +339,10 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   flex-shrink: 0;
 }
 .nav-links a {
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-muted);
   white-space: nowrap;
   transition: color 0.15s;
@@ -393,7 +412,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   align-items: end;
 }
 .hero-image-main {
-  border-radius: 26px 26px 8px 26px;
+  border-radius: 220px 220px 18px 18px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
@@ -401,6 +420,55 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   background: var(--bg-sand);
 }
 .hero-image-main img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Bloque Editorial Oscuro — Estudio Boutique */
+.studio-band {
+  background: var(--bg-espresso);
+  color: var(--text-on-dark);
+  padding: 84px 0;
+  position: relative;
+  overflow: hidden;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 56px;
+  align-items: center;
+}
+.studio-arch {
+  border-radius: 220px 220px 18px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 210, 190, 0.25);
+  aspect-ratio: 4 / 4.8;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+}
+.studio-arch img { width: 100%; height: 100%; object-fit: cover; }
+.studio-band h2 { color: var(--text-on-dark); }
+.studio-band h2 em { color: #dec4b0; }
+.studio-quote {
+  font-size: 1.04rem;
+  color: var(--text-on-dark-muted);
+  margin: 16px 0 28px;
+  max-width: 520px;
+}
+.studio-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(235, 210, 190, 0.2);
+}
+.studio-pillar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #f3e2d3;
+  margin-bottom: 4px;
+}
+.studio-pillar span {
+  font-size: 0.82rem;
+  color: var(--text-on-dark-muted);
+}
 .hero-side-stack {
   display: flex;
   flex-direction: column;
@@ -591,20 +659,24 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 .services-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 18px 28px;
 }
 .service-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
+  background: rgba(251, 247, 242, 0.72);
+  border: 1px solid rgba(125, 88, 70, 0.18);
+  border-radius: 14px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  transition: border-color 0.18s, box-shadow 0.18s;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
-.service-card:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); }
+.service-card:hover {
+  border-color: var(--brand);
+  background: var(--bg-card);
+  transform: translateY(-2px);
+}
 .service-card-top {
   display: flex;
   justify-content: space-between;
@@ -612,10 +684,10 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   gap: 12px;
 }
 .service-badge {
-  font-size: 0.69rem;
+  font-size: 0.67rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--brand-light);
@@ -623,9 +695,11 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   white-space: nowrap;
 }
 .service-card h4 {
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--bg-espresso);
   margin-bottom: 6px;
 }
 .service-card p {
@@ -1260,9 +1334,11 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 
 /* Responsive — Mobile-first fluid UX */
 @media (max-width: 960px) {
-  .hero-grid, .booking-body, .location-grid, .pedicuria-box, .admin-layout {
+  .hero-grid, .studio-grid, .booking-body, .location-grid, .pedicuria-box, .admin-layout {
     grid-template-columns: 1fr;
   }
+  .studio-grid { gap: 32px; }
+  .studio-arch { max-width: 340px; margin: 0 auto; }
   .stars-grid { grid-template-columns: repeat(2, 1fr); }
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
   .booking-summary {
@@ -1284,13 +1360,16 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .section { padding: 52px 0; }
   .section-header { margin-bottom: 26px; }
 
-  /* Navbar limpia y elegante en 1 sola fila */
+  /* Navbar limpia y elegante con padding lateral cómodo en celu */
+  .navbar .container { padding: 0 22px; }
   .nav-inner { min-height: 70px; padding: 10px 0; gap: 10px; }
   .brand-link { gap: 10px; }
-  .brand-logo { height: 40px; }
-  .brand-text strong { font-size: 1.2rem; }
+  .brand-logo { height: 38px; }
+  .brand-text strong { font-size: 1.15rem; }
   .brand-text span { display: none; }
-  .nav-actions .btn-sm { padding: 9px 14px; font-size: 0.82rem; }
+  .nav-actions .btn-sm { padding: 8px 13px; font-size: 0.8rem; }
+  .studio-band { padding: 56px 0; }
+  .studio-pillars { grid-template-columns: 1fr; gap: 14px; }
   .nav-links {
     display: none;
     position: absolute;

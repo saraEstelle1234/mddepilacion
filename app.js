@@ -721,8 +721,28 @@
     return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
+  // Scroll reveal suave para secciones y tarjetas
+  function initScrollReveal() {
+    const targets = document.querySelectorAll('.reveal, .star-card, .section-header, .booking-shell, .pedicuria-box, .location-card');
+    targets.forEach(el => el.classList.add('reveal'));
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    targets.forEach(el => obs.observe(el));
+  }
+
   handleMercadoPagoReturn();
   renderCatalog();
   renderBooking();
   detectMercadoPago();
+  initScrollReveal();
 })();
