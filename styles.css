@@ -62,7 +62,8 @@ body {
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font-family: inherit; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { -webkit-appearance: none; appearance: none; }
 
 .container {
   width: 100%;
@@ -920,6 +921,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 .bk-service-option {
   text-align: left;
   background: #fff;
+  color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 12px 14px;
@@ -947,8 +949,9 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 .bk-opt-head strong {
   font-size: 0.92rem;
   font-weight: 700;
-  color: inherit;
+  color: var(--bg-espresso);
 }
+.bk-service-option.selected .bk-opt-head strong { color: var(--text-on-dark); }
 .bk-opt-price {
   font-size: 0.84rem;
   font-weight: 700;
@@ -1477,6 +1480,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 
   /* Cards en 1 columna limpia */
   .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid { grid-template-columns: 1fr; }
+  .bk-service-grid { max-height: none; overflow: visible; }
   .star-card-body { padding: 20px; }
   .service-card { padding: 18px; gap: 12px; }
   .service-card-footer { flex-direction: column; align-items: stretch; }
