@@ -1513,18 +1513,25 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .pedicuria-media { height: 200px; min-height: 200px; }
   .pedicuria-content { padding: 22px 18px; }
 
-  /* Turnero ultra fluido para celular (3 pasos) */
+  /* Turnero ultra fluido para celular (3 pasos, categorías 100% visibles sin scroll oculto) */
   .booking-shell { border-radius: 16px; }
   .booking-steps-bar { grid-template-columns: repeat(3, 1fr); }
   .bk-cat-pills {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 0;
   }
-  .bk-cat-pills::-webkit-scrollbar { display: none; }
-  .bk-cat-pills .tab-btn { flex-shrink: 0; }
+  .bk-cat-pills .tab-btn {
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 0.77rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .step-pill {
     flex-direction: column;
     gap: 4px;
