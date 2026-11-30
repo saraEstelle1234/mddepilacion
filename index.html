@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -26,9 +26,9 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#destacados">Destacados</a></li>
-        <li><a href="#servicios">Servicios y Precios</a></li>
-        <li><a href="#turnos">Turnos Online</a></li>
+        <li><a href="#destacados">Servicios</a></li>
+        <li><a href="#turnos">Turnos y Precios</a></li>
+        <li><a href="#pedicuria">Pedicuría</a></li>
         <li><a href="#ubicacion">Ubicación</a></li>
       </ul>
 
@@ -50,7 +50,7 @@
         </p>
         <div class="hero-cta">
           <a href="#turnos" class="btn btn-primary">Sacar Turno Online</a>
-          <a href="#servicios" class="btn btn-outline">Ver Combos y Precios</a>
+          <a href="#destacados" class="btn btn-outline">Ver Servicios</a>
         </div>
 
         <div class="hero-meta">
@@ -130,7 +130,7 @@
               <h3>Depilación Definitiva</h3>
               <p>Combos por zonas con resultados duraderos desde las primeras sesiones.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="laser_fem">Ver zonas y promos →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="laser_fem">Ver promos y reservar →</a>
           </div>
         </article>
 
@@ -145,7 +145,7 @@
               <h3>Cera Orgánica de Rosa Mosqueta</h3>
               <p>Suave con pieles sensibles. Promos con bozo de regalo.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="cera_fem">Ver zonas y promos →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="cera_fem">Ver promos y reservar →</a>
           </div>
         </article>
 
@@ -160,7 +160,7 @@
               <h3>Depilación Masculina</h3>
               <p>Barba, espalda, pecho, abdomen, brazos y piernas.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="masculino">Ver promos masculinas →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="masculino">Ver promos y reservar →</a>
           </div>
         </article>
 
@@ -175,7 +175,7 @@
               <h3>Exilis 360° Facial y Corporal</h3>
               <p>Lifting sin cirugía, efecto tensor y modelado sin dolor.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="exilis">Ver Exilis 360° →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="exilis">Ver y reservar →</a>
           </div>
         </article>
 
@@ -190,7 +190,7 @@
               <h3>Cosmetología y Rejuvenecimiento</h3>
               <p>Spa facial, limpiezas profundas, dermaplaning y láser facial.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="cosmetologia">Ver tratamientos →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="cosmetologia">Ver precios y reservar →</a>
           </div>
         </article>
 
@@ -205,7 +205,7 @@
               <h3>Masajes Terapéuticos</h3>
               <p>Relajantes, descontracturantes y reflexología podal.</p>
             </div>
-            <a href="#servicios" class="star-card-link" data-jump-tab="masajes">Ver tipos de masaje →</a>
+            <a href="#turnos" class="star-card-link" data-jump-tab="masajes">Ver y reservar →</a>
           </div>
         </article>
       </div>
@@ -242,21 +242,48 @@
     </div>
   </section>
 
-  <!-- Catálogo Completo (Fondo Arena) -->
-  <section class="section section-sand" id="servicios">
+  <!-- Sistema de Turnos & Precios Integrado (3 pasos rápidos) -->
+  <section class="section" id="turnos">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Lista de Servicios y Precios</span>
-        <h2>Combos, zonas y valores</h2>
-        <p>En cada combo te detallamos exactamente <strong>qué zonas incluye</strong>, junto al valor en <strong>Efectivo</strong> y por <strong>Transferencia / Débito</strong>.</p>
+      <div class="section-header center">
+        <span class="eyebrow">Turnos y Precios Online</span>
+        <h2>Elegí tu promo y reservá en <em>3 pasos</em></h2>
+        <p>Bloques de 30 min (Lun a Sáb de 9 a 20 hs). Confirmás con seña de <strong>$5.000</strong> por Mercado Pago.</p>
       </div>
 
-      <div class="tabs-bar" id="catalogTabs" role="tablist"></div>
-      <div id="catalogNote"></div>
-      <div class="services-grid" id="catalogGrid"></div>
+      <div class="booking-shell">
+        <div class="booking-steps-bar booking-steps-3" id="bookingStepsBar">
+          <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span> Servicio y Precio</button>
+          <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span> Día y Horario</button>
+          <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span> Datos y Seña</button>
+        </div>
+
+        <div class="booking-body">
+          <div class="booking-main" id="bookingMain"></div>
+
+          <aside class="booking-summary">
+            <div>
+              <span class="eyebrow">Resumen de tu reserva</span>
+              <h3 style="font-size: 1.55rem;">Tu Turno</h3>
+              <ul class="summary-list" id="bookingSummaryList">
+                <li><span>Servicio</span><strong id="sumService">Sin seleccionar</strong></li>
+                <li><span>Zonas / Detalle</span><strong id="sumZones">—</strong></li>
+                <li><span>Precio estimado</span><strong id="sumPrice">—</strong></li>
+                <li><span>Día y Horario</span><strong id="sumDateTime">Sin seleccionar</strong></li>
+                <li><span>Seña para reservar</span><strong>$5.000 fijos (se descuenta del total)</strong></li>
+              </ul>
+            </div>
+
+            <div class="deposit-policy-card">
+              <strong>Seña vigente todo el mes</strong>
+              Tu turno queda reservado al abonar la seña de <strong>$5.000</strong> por Mercado Pago. <strong>Si cambiás el turno, tu seña sigue vigente y podés seguir usándola durante todo el mes.</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
 
       <!-- Bloque Especial Pedicuría con foto editorial (Solo WhatsApp, sin seña) -->
-      <div class="pedicuria-box" id="pedicuria">
+      <div class="pedicuria-box" id="pedicuria" style="margin-top: 42px;">
         <div class="pedicuria-media">
           <img src="assets/pedicuria-spa.jpg" alt="Pedicuría Semipermanente y Tradicional" loading="lazy" />
         </div>
@@ -274,50 +301,6 @@
               WhatsApp · Tradicional ($25.000)
             </a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sistema de Turnos Integrado -->
-  <section class="section" id="turnos">
-    <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">Agenda Online</span>
-        <h2>Reservá tu turno en <em>4 pasos</em></h2>
-        <p>Elegís tu servicio, día y horario (bloques de 30 min) y confirmás tu reserva abonando la seña de <strong>$5.000</strong> por Mercado Pago.</p>
-      </div>
-
-      <div class="booking-shell">
-        <div class="booking-steps-bar" id="bookingStepsBar">
-          <div class="step-pill active" data-step="1"><span class="step-num">1</span> Servicio</div>
-          <div class="step-pill" data-step="2"><span class="step-num">2</span> Día</div>
-          <div class="step-pill" data-step="3"><span class="step-num">3</span> Horario</div>
-          <div class="step-pill" data-step="4"><span class="step-num">4</span> Datos y Seña</div>
-        </div>
-
-        <div class="booking-body">
-          <div class="booking-main" id="bookingMain"></div>
-
-          <aside class="booking-summary">
-            <div>
-              <span class="eyebrow">Resumen de tu reserva</span>
-              <h3 style="font-size: 1.55rem;">Tu Turno</h3>
-              <ul class="summary-list" id="bookingSummaryList">
-                <li><span>Servicio</span><strong id="sumService">Sin seleccionar</strong></li>
-                <li><span>Zonas / Detalle</span><strong id="sumZones">—</strong></li>
-                <li><span>Precio estimado</span><strong id="sumPrice">—</strong></li>
-                <li><span>Día</span><strong id="sumDate">Sin seleccionar</strong></li>
-                <li><span>Horario</span><strong id="sumTime">Sin seleccionar</strong></li>
-                <li><span>Seña para reservar</span><strong>$5.000 fijos (se descuenta del total)</strong></li>
-              </ul>
-            </div>
-
-            <div class="deposit-policy-card">
-              <strong>Seña vigente todo el mes</strong>
-              Tu turno queda reservado al abonar la seña de <strong>$5.000</strong> por Mercado Pago. <strong>Si cambiás el turno, tu seña sigue vigente y podés seguir usándola durante todo el mes.</strong>
-            </div>
-          </aside>
         </div>
       </div>
     </div>

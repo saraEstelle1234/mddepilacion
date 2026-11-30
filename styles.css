@@ -785,22 +785,41 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 }
 .booking-steps-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background: var(--bg-sand);
   border-bottom: 1px solid var(--border);
 }
 .step-pill {
-  padding: 16px 14px;
+  padding: 15px 14px;
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-right: 1px solid var(--border);
+  cursor: pointer;
 }
 .step-pill:last-child { border-right: none; }
+
+.bk-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.bk-cat-pills .tab-btn {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+.inline-slots-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
 .step-pill .step-num {
   width: 24px;
   height: 24px;
@@ -1479,9 +1498,18 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .pedicuria-media { height: 200px; min-height: 200px; }
   .pedicuria-content { padding: 22px 18px; }
 
-  /* Turnero ultra fluido para celular */
+  /* Turnero ultra fluido para celular (3 pasos) */
   .booking-shell { border-radius: 16px; }
-  .booking-steps-bar { grid-template-columns: repeat(4, 1fr); }
+  .booking-steps-bar { grid-template-columns: repeat(3, 1fr); }
+  .bk-cat-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .bk-cat-pills::-webkit-scrollbar { display: none; }
+  .bk-cat-pills .tab-btn { flex-shrink: 0; }
   .step-pill {
     flex-direction: column;
     gap: 4px;
