@@ -1138,6 +1138,28 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   font-size: 0.84rem;
   margin: 12px 0 14px;
 }
+.confirm-ticket {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.confirm-ticket span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+.confirm-ticket strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--bg-espresso);
+  margin-top: 2px;
+}
 .confirm-cal-box {
   background: var(--bg);
   border: 1px solid var(--border-strong);
@@ -1531,7 +1553,7 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .marquee-track { font-size: 1.05rem; }
 
   /* Cards en 1 columna limpia */
-  .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid, .confirm-cal-actions { grid-template-columns: 1fr; }
+  .stars-grid, .services-grid, .form-row, .pedicuria-box ul, .bk-service-grid, .confirm-cal-actions, .confirm-ticket { grid-template-columns: 1fr; }
   .bk-service-grid { max-height: none; overflow: visible; }
   .star-card-body { padding: 20px; }
   .service-card { padding: 18px; gap: 12px; }
@@ -1585,9 +1607,10 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .step-tips-grid { display: none; } /* Menos ruido visual en móvil */
 
   .cal-day { min-height: 44px; font-size: 0.86rem; }
-  /* Ocultar el resumen largo en Pasos 1 y 2 en móvil; mostrarlo en Paso 3 antes de pagar */
+  /* Ocultar el resumen largo en Pasos 1, 2 y confirmación en móvil; mostrarlo solo en Paso 3 antes de pagar */
   .booking-shell[data-step="1"] .booking-summary,
-  .booking-shell[data-step="2"] .booking-summary {
+  .booking-shell[data-step="2"] .booking-summary,
+  .booking-shell[data-step="done"] .booking-summary {
     display: none;
   }
   .slots-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 0; }

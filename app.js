@@ -82,6 +82,7 @@
         state.selectedDate = saved.date;
         state.selectedTime = saved.time;
         state.mpReturnStatus = 'approved';
+        setTimeout(() => scrollToBookingTop(), 160);
       }
     } else if (mpStatus === 'failure' || mpStatus === 'pending') {
       if (draft && draft.id === bookingId) {
@@ -94,6 +95,7 @@
         state.step = 3;
       }
       state.mpReturnStatus = mpStatus;
+      setTimeout(() => scrollToBookingTop(), 160);
     }
 
     window.history.replaceState({}, document.title, window.location.pathname + '#turnos');
@@ -628,52 +630,59 @@
     const waUrl = S.buildWhatsAppUrl(waText);
     const { gcalUrl, icsContent } = buildCalendarLinks(b, srv);
     const calIcon = `<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`;
+    const waIcon = `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.5 9.2c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.7c.1.3 0 .5-.1.7l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.5-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3 0 .6-.6.9-.6.3-1.9.4-3.7-.4-1.8-.8-3.4-2.4-4.2-4.2-.8-1.8-.7-3.1-.4-3.7z"/></svg>`;
+
+    const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const calButtonHtml = isIOS
+      ? `<button type="button" class="btn btn-brand btn-block" id="btnDownloadIcs">${calIcon} Agregar a mi Calendario (iPhone)</button>`
+      : `<a href="${gcalUrl}" target="_blank" rel="noopener" class="btn btn-brand btn-block">${calIcon} Agregar a Google Calendar</a>`;
 
     container.innerHTML = `
       <div>
-        <div class="alert alert-success">
-          <strong>✦ ¡Seña de $5.000 aprobada y turno reservado!</strong> Código: <strong>${b.id}</strong>
+        <div class="alert alert-success" style="font-size:0.94rem;">
+          <strong>✦ ¡Listo! Tu turno ya quedó registrado y la seña de $5.000 fue aprobada.</strong>
         </div>
-        <h3>Tu turno ya está confirmado en agenda</h3>
-        <p style="color:var(--text-muted);font-size:0.93rem;margin:8px 0 18px;">
-          Te esperamos el <strong>${S.formatDateLong(b.date)} a las ${b.time} hs</strong> para <strong>${srv.name}</strong> en Balcarce 451.
-          Recordá que si necesitás cambiarlo, tu seña sigue vigente durante todo el mes.
+
+        <h3 style="margin-bottom:6px;">Comprobante de tu turno · ${b.id}</h3>
+        <div class="confirm-ticket">
+          <div><span>Servicio</span><strong>${srv.name}</strong></div>
+          <div><span>Día y Horario</span><strong style="text-transform:capitalize;">${S.formatDateLong(b.date)} · ${b.time} hs</strong></div>
+          <div><span>Dirección</span><strong>Balcarce 451, Nueva Córdoba</strong></div>
+          <div><span>Seña abonada</span><strong>$5.000 (vigente todo el mes si cambiás el turno)</strong></div>
+        </div>
+
+        <p style="color:var(--text);font-size:0.92rem;font-weight:600;margin:18px 0 10px;">
+          Para confirmar tu turno y contactarte con nosotras, tocá acá:
         </p>
 
-        <div class="confirm-cal-box">
-          <span class="confirm-cal-label">Guardate el recordatorio en tu celular</span>
-          <div class="confirm-cal-actions">
-            <a href="${gcalUrl}" target="_blank" rel="noopener" class="btn btn-brand btn-sm btn-block">
-              ${calIcon} Google Calendar
-            </a>
-            <button type="button" class="btn btn-outline btn-sm btn-block" id="btnDownloadIcs">
-              ${calIcon} Apple / iPhone (.ics)
-            </button>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-block">
-            Guardar y enviar resumen por WhatsApp
+            ${waIcon} Confirmar mi turno por WhatsApp
           </a>
-          <button type="button" class="btn btn-outline btn-block" id="btnNewBooking">
+          ${calButtonHtml}
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnNewBooking" style="margin-top:4px;">
             Sacar otro turno
           </button>
         </div>
       </div>
     `;
 
-    document.getElementById('btnDownloadIcs').addEventListener('click', () => {
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `turno-md-depilacion-${b.date}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+    const icsBtn = document.getElementById('btnDownloadIcs');
+    if (icsBtn) {
+      icsBtn.addEventListener('click', () => {
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `turno-md-depilacion-${b.date}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    }
 
     document.getElementById('btnNewBooking').addEventListener('click', () => {
       state.lastBooking = null;
