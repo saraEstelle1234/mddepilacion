@@ -183,6 +183,9 @@
     if (!main) return;
     updateSummary();
 
+    const shell = document.querySelector('.booking-shell');
+    if (shell) shell.setAttribute('data-step', state.lastBooking ? 'done' : String(state.step));
+
     if (state.lastBooking) {
       renderConfirmation(main);
       return;
@@ -318,6 +321,16 @@
     }
 
     const daySlots = state.selectedDate ? S.getAvailableSlots(state.selectedDate, srv.cabinet) : [];
+    const morningSlots = daySlots.filter(t => t < '14:00');
+    const afternoonSlots = daySlots.filter(t => t >= '14:00');
+
+    const renderSlotGroup = (title, list) => list.length ? `
+      <div class="slot-group">
+        <span class="slot-group-label">${title}</span>
+        <div class="slots-grid">
+          ${list.map(t => `<button type="button" class="slot-btn ${state.selectedTime === t ? 'selected' : ''}" data-time="${t}">${t}</button>`).join('')}
+        </div>
+      </div>` : '';
 
     container.innerHTML = `
       <div>
@@ -340,17 +353,13 @@
         <div class="cal-grid">${cells}</div>
 
         ${state.selectedDate ? `
-          <div class="inline-slots-box">
-            <strong style="font-size:0.86rem;color:var(--bg-espresso);text-transform:capitalize;">
-              Horarios para el ${S.formatDateLong(state.selectedDate)}:
+          <div class="inline-slots-box" id="inlineSlotsBox">
+            <strong style="font-size:0.88rem;color:var(--bg-espresso);text-transform:capitalize;display:block;margin-bottom:10px;">
+              Horarios para el ${S.formatDateLong(state.selectedDate)}
             </strong>
             ${daySlots.length === 0
-              ? '<div class="alert alert-danger" style="margin-top:10px;margin-bottom:0;">No quedan horarios libres para este día.</div>'
-              : `<div class="slots-grid" style="margin-top:10px;">
-                  ${daySlots.map(t => `
-                    <button type="button" class="slot-btn ${state.selectedTime === t ? 'selected' : ''}" data-time="${t}">${t}</button>
-                  `).join('')}
-                </div>`
+              ? '<div class="alert alert-danger" style="margin-bottom:0;">No quedan horarios libres para este día.</div>'
+              : renderSlotGroup('Mañana (9:00 a 13:30)', morningSlots) + renderSlotGroup('Tarde (14:00 a 19:30)', afternoonSlots)
             }
           </div>
         ` : ''}
@@ -380,6 +389,10 @@
         state.selectedDate = btn.getAttribute('data-date');
         state.selectedTime = null;
         renderBooking();
+        const box = document.getElementById('inlineSlotsBox');
+        if (box && window.innerWidth <= 720) {
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       });
     });
 

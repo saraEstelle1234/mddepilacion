@@ -821,6 +821,17 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
+.slot-group { margin-bottom: 14px; }
+.slot-group:last-child { margin-bottom: 0; }
+.slot-group-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
 .step-pill .step-num {
   width: 24px;
   height: 24px;
@@ -1526,8 +1537,13 @@ h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
   .step-tips-grid { display: none; } /* Menos ruido visual en móvil */
 
   .cal-day { min-height: 44px; font-size: 0.86rem; }
-  .slots-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .slot-btn { min-height: 44px; padding: 10px 6px; font-size: 0.88rem; }
+  /* Ocultar el resumen largo en Pasos 1 y 2 en móvil; mostrarlo en Paso 3 antes de pagar */
+  .booking-shell[data-step="1"] .booking-summary,
+  .booking-shell[data-step="2"] .booking-summary {
+    display: none;
+  }
+  .slots-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 0; }
+  .slot-btn { min-height: 42px; padding: 9px 4px; font-size: 0.84rem; }
 
   .step-actions {
     flex-direction: column-reverse;
