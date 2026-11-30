@@ -136,6 +136,14 @@
     });
   });
 
+  function scrollToBookingTop() {
+    const shell = document.querySelector('.booking-shell');
+    if (!shell) return;
+    const navH = document.querySelector('.navbar')?.offsetHeight || 76;
+    const top = shell.getBoundingClientRect().top + window.scrollY - navH - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
   // Permitir volver a pasos anteriores tocando la barra de pasos
   document.querySelectorAll('#bookingStepsBar .step-pill').forEach(pill => {
     pill.addEventListener('click', () => {
@@ -144,6 +152,7 @@
       if (target < state.step) {
         state.step = target;
         renderBooking();
+        scrollToBookingTop();
       }
     });
   });
@@ -285,6 +294,7 @@
         if (!state.selectedServiceId) return;
         state.step = 2;
         renderBooking();
+        scrollToBookingTop();
       });
     }
   }
@@ -403,11 +413,12 @@
       });
     });
 
-    document.getElementById('btnBack2').addEventListener('click', () => { state.step = 1; renderBooking(); });
+    document.getElementById('btnBack2').addEventListener('click', () => { state.step = 1; renderBooking(); scrollToBookingTop(); });
     document.getElementById('btnNext2').addEventListener('click', () => {
       if (!state.selectedDate || !state.selectedTime) return;
       state.step = 3;
       renderBooking();
+      scrollToBookingTop();
     });
   }
 
@@ -474,6 +485,7 @@
       state.clientNotes = document.getElementById('bkNotes').value;
       state.step = 2;
       renderBooking();
+      scrollToBookingTop();
     });
 
     document.getElementById('btnConfirmMP').addEventListener('click', async () => {
