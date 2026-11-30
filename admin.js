@@ -17,6 +17,7 @@
     month: nowInit.getMonth(),
     selectedDate: getTodayISO(),
     filterCabinet: 'ALL',
+    filterProfessional: 'ALL',
     viewMode: 'cal' // 'cal' | 'list'
   };
 
@@ -82,6 +83,7 @@
     const profOptions = S.PROFESSIONALS.map(p => `<option value="${p}">${p}</option>`).join('');
     document.getElementById('editProfessional').innerHTML = profOptions;
     document.getElementById('newProfessional').innerHTML = profOptions;
+    document.getElementById('filterProfessional').innerHTML = '<option value="ALL">Todas las profesionales</option>' + profOptions;
 
     const timeOptions = S.TIME_SLOTS.map(t => `<option value="${t}">${t} hs</option>`).join('');
     document.getElementById('editTime').innerHTML = timeOptions;
@@ -108,6 +110,11 @@
 
     document.getElementById('filterCabinet').addEventListener('change', e => {
       state.filterCabinet = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('filterProfessional').addEventListener('change', e => {
+      state.filterProfessional = e.target.value;
       renderAll();
     });
 
@@ -220,6 +227,7 @@
     return S.loadBookings()
       .filter(b => b.date.startsWith(prefix))
       .filter(b => state.filterCabinet === 'ALL' || b.cabinet === state.filterCabinet)
+      .filter(b => state.filterProfessional === 'ALL' || (b.professional || 'Sin asignar') === state.filterProfessional)
       .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   }
 
